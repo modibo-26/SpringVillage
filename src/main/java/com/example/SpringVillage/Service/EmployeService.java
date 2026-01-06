@@ -30,6 +30,16 @@ public class EmployeService implements IEmployeService {
     }
 
     @Override
+    public Employe updateEmploye(int id, Employe employe) {
+        Employe emp = getEmployeById(id);
+        emp.setNom(employe.getNom());
+        emp.setPrenom(employe.getPrenom());
+        emp.setSalaire(employe.getSalaire());
+        saveEmploye(emp);
+        return emp;
+    };
+
+    @Override
     public void deleteEmploye(int id) {
         repository.deleteById(id);
     }

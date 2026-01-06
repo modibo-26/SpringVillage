@@ -30,6 +30,11 @@ public class EmployeController{
     }
 
 
+    @PutMapping("/{id}")
+    public Employe updateEmploye(@PathVariable int id, @RequestBody Employe employe) {
+        return service.updateEmploye(id, employe);
+    }
+
     @PostMapping
     public Employe create(@RequestBody Employe employe) {
         return service.saveEmploye(employe);
