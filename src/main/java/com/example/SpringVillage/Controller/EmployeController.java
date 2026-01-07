@@ -1,5 +1,6 @@
 package com.example.SpringVillage.Controller;
 
+import com.example.SpringVillage.Entity.Departement;
 import com.example.SpringVillage.Entity.Employe;
 import com.example.SpringVillage.Service.EmployeService;
 import org.springframework.security.access.prepost.PostAuthorize;
@@ -29,6 +30,15 @@ public class EmployeController{
         return service.getEmployeById(id);
     }
 
+    @PutMapping("/{id}")
+    public Employe updateEmploye(@PathVariable int id, @RequestBody Employe employe) {
+        return service.updateEmploye(id, employe);
+    }
+
+    @PutMapping("/{id}/departement")
+    public Employe setDepartement(@PathVariable int id, @RequestBody String nom) {
+        return service.changeDepartement(id, nom);
+    }
 
     @PostMapping
     public Employe create(@RequestBody Employe employe) {
